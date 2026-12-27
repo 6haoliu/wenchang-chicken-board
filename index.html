@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文昌鸡饲养试验 · 死淘看板</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap">
+<script src="https://fastly.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --paper:#f4f1ea; --card:#fdfcf9; --ink:#1c2520; --sub:#6f756c;
+  --pine:#1f4a38; --pine-soft:#eef2ee; --ochre:#a67532; --rust:#b6432c;
+  --indigo:#345c7c; --plum:#6d5284;
+  --line:rgba(28,37,32,.11); --line-strong:rgba(28,37,32,.28);
+  --serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --num:Georgia,"Times New Roman","Noto Serif SC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:var(--sans); background:var(--paper); color:var(--ink); font-size:14px; line-height:1.6;
+  background-image:radial-gradient(rgba(28,37,32,.035) 1px,transparent 1px); background-size:22px 22px;
+}
+.wrap{max-width:1260px;margin:0 auto;padding:28px 26px 80px;}
+.masthead{padding-bottom:22px;border-bottom:2px solid var(--ink);margin-bottom:26px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;}
+.eyebrow{font-size:11px;letter-spacing:.24em;color:var(--ochre);font-weight:600;margin-bottom:10px;}
+.masthead h1{font-family:var(--serif);font-weight:700;font-size:32px;letter-spacing:.04em;line-height:1.25;}
+.masthead .sub{font-size:13px;color:var(--sub);margin-top:8px;display:flex;gap:18px;flex-wrap:wrap;}
+.masthead .sub span b{color:var(--ink);font-weight:600;}
+.stamp{border:1px solid var(--ink);padding:10px 16px;text-align:right;background:var(--card);}
+.stamp .d{font-family:var(--num);font-size:19px;font-weight:700;letter-spacing:.03em;}
+.stamp .a{font-size:12px;color:var(--sub);margin-top:2px;}
+.stamp .a b{color:var(--pine);font-size:15px;font-family:var(--num);}
+.link-btn{display:inline-block;margin-top:6px;font-size:11.5px;color:var(--pine);cursor:pointer;border-bottom:1px solid var(--pine);background:none;border-top:none;border-left:none;border-right:none;font-family:var(--sans);}
+.link-btn:hover{color:var(--ochre);border-color:var(--ochre);}
+.shed-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+@media(max-width:960px){.shed-grid{grid-template-columns:repeat(2,1fr);}}
+.shed-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--sc);padding:18px 20px 16px;position:relative;transition:transform .2s, box-shadow .2s;}
+.shed-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px -16px rgba(28,37,32,.3);}
+.shed-card .no-row{display:flex;justify-content:space-between;align-items:baseline;}
+.shed-card .no{font-family:var(--num);font-size:36px;font-weight:700;line-height:1;color:var(--sc);letter-spacing:-.02em;}
+.shed-card .no small{font-size:14px;font-family:var(--serif);margin-left:4px;color:var(--ink);font-weight:600;}
+.shed-card .tag-date{font-size:11px;color:var(--sub);}
+.shed-card .sub{font-size:12px;color:var(--sub);margin:8px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+.rate-row{display:flex;align-items:baseline;justify-content:space-between;}
+.rate-big{font-family:var(--num);font-size:34px;font-weight:700;color:var(--ink);line-height:1.05;}
+.rate-big small{font-size:12px;font-family:var(--sans);color:var(--sub);font-weight:400;margin-left:5px;}
+.bar-track{height:4px;background:rgba(28,37,32,.07);margin:10px 0 12px;position:relative;}
+.bar-fill{height:100%;background:var(--sc);}
+.shed-nums{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);}
+.shed-nums b{font-family:var(--num);font-size:16px;color:var(--ink);font-weight:700;margin-right:3px;}
+.shed-note{font-size:11.5px;color:var(--rust);margin-top:10px;padding-left:8px;border-left:2px solid var(--rust);line-height:1.5;}
+.sec{background:var(--card);border:1px solid var(--line);padding:24px 26px;margin-bottom:22px;}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;}
+.sec-head h2{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.04em;display:flex;align-items:baseline;gap:10px;}
+.sec-head h2 .idx{font-family:var(--num);font-size:12px;color:var(--ochre);letter-spacing:.08em;font-weight:700;}
+.sec-head .tip{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px;}
+@media(max-width:960px){.charts{grid-template-columns:1fr;}}
+.charts .sec{margin-bottom:0;padding:20px 22px;}
+.chart-wrap{position:relative;height:270px;}
+.btn{padding:5px 13px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer;font-size:12.5px;font-family:var(--sans);border-radius:2px;transition:.15s;letter-spacing:.03em;}
+.btn:hover{border-color:var(--pine);color:var(--pine);background:var(--pine-soft);}
+.btn.solid{background:var(--pine);border-color:var(--pine);color:#fff;}
+.btn.solid:hover{background:#153627;}
+.btn.warnb{border-color:rgba(182,67,44,.45);color:var(--rust);}
+.btn.warnb:hover{background:rgba(182,67,44,.07);}
+.tabs{display:flex;gap:0;margin-bottom:0;border-bottom:1px solid var(--ink);flex-wrap:wrap;}
+.tab{padding:7px 22px;border:1px solid transparent;border-bottom:none;cursor:pointer;font-size:13px;color:var(--sub);user-select:none;position:relative;top:1px;}
+.tab:hover{color:var(--ink);}
+.tab.on{background:var(--card);border-color:var(--ink);color:var(--ink);font-weight:600;}
+.tab-wrap{padding:0 6px 12px 0;}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;}
+th,td{padding:8px 9px;text-align:center;border-bottom:1px solid var(--line);background:#fff;color:var(--ink);}
+th{font-weight:700;border-bottom:1.5px solid var(--ink);font-size:12.5px;letter-spacing:.03em;position:sticky;top:0;z-index:1;}
+td[contenteditable="true"]{outline:2px solid var(--pine);background:#fffdf5;}
+td.edit-hint{cursor:text;}
+td.edit-hint:hover{color:var(--pine);}
+.cum-rate{font-family:var(--num);font-weight:700;color:var(--rust);}
+.tbl-scroll{max-height:480px;overflow:auto;}
+.hint{font-size:12px;color:var(--sub);line-height:1.7;}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;}
+.tl{border-top:1px solid var(--line);}
+.tl-item{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);}
+@media(max-width:680px){.tl-item{grid-template-columns:1fr;gap:4px;}}
+.tl-date{font-family:var(--num);font-size:14px;font-weight:700;color:var(--ink);text-align:right;padding-top:2px;}
+.tl-date .dow{display:block;font-family:var(--sans);font-size:11px;color:var(--sub);font-weight:400;}
+.tl-item:hover .tl-date{color:var(--pine);}
+.tl-body{position:relative;padding-left:20px;border-left:1px solid var(--line-strong);}
+.tl-body::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;background:var(--card);border:2px solid var(--tc);border-radius:50%;}
+.tl-item[data-type="alert"] .tl-body::before{background:var(--rust);border-color:var(--rust);}
+.tl-tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:3px;font-size:11.5px;}
+.tag{padding:0 7px;line-height:20px;border:1px solid currentColor;border-radius:2px;letter-spacing:.05em;}
+.tag.alert{color:var(--rust);} .tag.warn{color:var(--ochre);} .tag.node{color:var(--pine);} .tag.med{color:var(--plum);}
+.tag.shed{color:var(--sub);border-color:var(--line-strong);}
+.tag.auto-tag{color:var(--sub);border-style:dashed;}
+.tl-text{font-size:13.5px;line-height:1.65;}
+.tl-del{cursor:pointer;color:#b6b8b3;font-size:11px;font-family:var(--sans);font-weight:400;margin-left:8px;}
+.tl-del:hover{color:var(--rust);}
+.wx-now{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:6px 0 18px;border-bottom:1px solid var(--line);}
+.wx-temp{font-family:var(--num);font-size:52px;font-weight:700;color:var(--pine);line-height:1;}
+.wx-temp small{font-size:16px;font-weight:400;color:var(--sub);margin-left:10px;font-family:var(--sans);}
+.wx-desc{font-size:13px;color:var(--sub);text-align:right;line-height:1.7;}
+.wx-desc b{color:var(--ink);font-size:15px;font-weight:600;}
+.wx-days{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin:16px 0 4px;border:1px solid var(--line);}
+@media(max-width:900px){.wx-days{grid-template-columns:repeat(4,1fr);}}
+.wx-day{padding:10px 8px;text-align:center;border-right:1px solid var(--line);font-size:12px;background:#fff;}
+.wx-day:last-child{border-right:none;}
+.wx-day.today{background:var(--pine-soft);}
+.wx-day b{display:block;font-size:12px;font-weight:600;color:var(--sub);}
+.wx-day.today b{color:var(--pine);}
+.wx-day .ic{font-size:22px;margin:6px 0 4px;}
+.wx-day .rng{font-family:var(--num);font-size:13px;color:var(--ink);}
+.wx-day .hm{font-size:11px;color:var(--sub);margin-top:2px;}
+.sensor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px;}
+@media(max-width:900px){.sensor-grid{grid-template-columns:repeat(2,1fr);}}
+.sensor-box{border:1px dashed var(--line-strong);padding:16px 14px;text-align:center;background:#fff;}
+.sensor-box .s-no{font-family:var(--num);font-size:13px;color:var(--sub);letter-spacing:.1em;}
+.sensor-box .v{font-family:var(--num);font-size:24px;font-weight:700;color:var(--pine);margin:6px 0 2px;}
+.sensor-box .v.na{color:#b9bcb5;font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:.1em;}
+.sensor-box .l{font-size:11.5px;color:var(--sub);}
+.code{background:#f6f4ee;border:1px solid var(--line);padding:12px 14px;font-family:Consolas,monospace;font-size:12px;white-space:pre;overflow:auto;color:#33443a;margin:10px 0;line-height:1.5;}
+code.inl{font-family:Consolas,monospace;background:#f0ede5;padding:1px 5px;border-radius:2px;font-size:12px;}
+.modal-mask{position:fixed;inset:0;background:rgba(20,30,24,.38);display:none;align-items:center;justify-content:center;z-index:99;backdrop-filter:blur(2px);}
+.modal-mask.show{display:flex;}
+.modal{background:var(--card);border:1px solid var(--ink);border-top:3px solid var(--pine);padding:24px 26px;width:min(470px,92vw);}
+.modal h3{font-family:var(--serif);margin-bottom:16px;font-size:18px;}
+.modal .frm{display:flex;flex-direction:column;gap:11px;}
+.modal label{font-size:12px;color:var(--sub);display:flex;flex-direction:column;gap:4px;letter-spacing:.05em;}
+input.fld,select.fld,textarea.fld{padding:7px 10px;border:1px solid var(--line-strong);border-radius:2px;font-size:13px;font-family:var(--sans);background:#fff;color:var(--ink);}
+input.fld:focus,textarea.fld:focus,select.fld:focus{outline:none;border-color:var(--pine);}
+.modal textarea{resize:vertical;min-height:62px;}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 20px;font-size:12.5px;opacity:0;transition:.25s;z-index:999;pointer-events:none;border-radius:2px;letter-spacing:.05em;}
+.toast.show{opacity:.94;}
+.foot{text-align:center;font-size:11px;color:var(--sub);letter-spacing:.2em;margin-top:30px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <div>
+    <div class="eyebrow">WENCHANG CHICKEN TRIAL · VOL.01 · FIELD OBSERVATION</div>
+    <h1>文昌鸡饲养试验 · 死淘看板</h1>
+    <div class="sub">
+      <span>进鸡 <b>2026-12-04</b></span>
+      <span>预计出栏 <b>2027-04-02</b>（120 日龄）</span>
+      <span>初始存栏 <b>3,900</b> 只/棚</span>
+      <span>饲养员 <b>陈春联</b></span>
+    </div>
+  </div>
+  <div class="stamp">
+    <div class="d" id="todayLine">—</div>
+    <div class="a" id="ageLine">—</div>
+    <button class="link-btn" onclick="refreshWeather()">↻ 刷新文昌天气</button>
+  </div>
+</header>
+<div class="shed-grid" id="shedGrid"></div>
+<div class="charts">
+  <div class="sec">
+    <div class="sec-head" style="margin-bottom:12px;padding-bottom:8px"><h2><span class="idx">FIG. 01</span>累计死淘率曲线</h2><span class="tip">分母 = 初始存栏 3,900</span></div>
+    <div class="chart-wrap"><canvas id="cumChart"></canvas></div>
+  </div>
+  <div class="sec">
+    <div class="sec-head" style="margin-bottom:12px;padding-bottom:8px"><h2><span class="idx">FIG. 02</span>每日死淘只数</h2><span class="tip">当日死亡 + 淘汰</span></div>
+    <div class="chart-wrap"><canvas id="dailyChart"></canvas></div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-head"><h2><span class="idx">SEC. 01</span>每日饲养记录</h2><span class="tip">双击单元格直接修改，自动保存</span></div>
+  <div class="tabs tab-wrap" id="dataTabs"></div>
+  <div class="tbl-scroll" id="dataTable"></div>
+  <div class="toolbar"><button class="btn" onclick="addRow()">＋ 补录一行</button><span class="hint">补录行自动取当前最大日龄＋1，日期顺延一天；累计死淘率 = 截至当日累计(死亡+淘汰) ÷ 3,900</span></div>
+</div>
+<div class="sec">
+  <div class="sec-head"><h2><span class="idx">SEC. 02</span>用药情况</h2><span class="tip">双击单元格可编辑 <button class="btn" onclick="openMed()">＋ 新增用药</button></span></div>
+  <div style="overflow:auto"><table><thead><tr><th style="width:118px">日期</th><th style="width:120px">棚号</th><th style="width:120px">日龄/阶段</th><th>药品与剂量</th><th style="width:100px">执行人</th><th style="width:42px">删</th></tr></thead><tbody id="medBody"></tbody></table></div>
+</div>
+<div class="sec">
+  <div class="sec-head"><h2><span class="idx">SEC. 03</span>文昌气候</h2><span class="tip" id="wxStatus">天气加载中…</span></div>
+  <div class="wx-now" id="wxNow"></div>
+  <div class="wx-days" id="wxDays"></div>
+  <div style="margin-top:22px">
+    <div class="sec-head" style="border-bottom:none;padding-bottom:0;margin-bottom:10px"><h2 style="font-size:15px">进鸡以来气温与每日死淘对照</h2><span class="tip">柱状为四棚合计当日死淘只数</span></div>
+    <div class="chart-wrap" style="height:210px"><canvas id="wxChart"></canvas></div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-head"><h2><span class="idx">SEC. 04</span>四棚共享时间线</h2><span class="tip">单日死淘 ≥15 只自动标注尖峰 <button class="btn solid" onclick="openEvent()">＋ 新增事件</button></span></div>
+  <div class="tl" id="timeline"></div>
+</div>
+<div class="sec">
+  <div class="sec-head"><h2><span class="idx">SEC. 05</span>棚内传感器接口 · 预留</h2><span class="tip"><button class="btn" onclick="testSensor()">测试接口连通</button></span></div>
+  <div class="sensor-grid" id="sensorGrid"></div>
+  <div class="hint"><b>ESP32 接入方法：</b>① 在本文件顶部 <code class="inl">SENSOR_CONFIG.apiBase</code> 填入设备或中转服务地址（例：<code class="inl">http://192.168.1.50/data</code>）；② 该地址返回下列 JSON（需支持跨域 CORS），页面每 5 分钟自动拉取一次。未配置接口时此区域保持占位，不影响其他功能。</div>
+  <div class="code">[
+  {"shed":"7",  "temp":27.5, "hum":78, "time":"2026-12-27 14:00"},
+  {"shed":"8",  "temp":28.1, "hum":80, "time":"2026-12-27 14:00"},
+  {"shed":"18", "temp":26.9, "hum":75, "time":"2026-12-27 14:00"},
+  {"shed":"19", "temp":27.3, "hum":77, "time":"2026-12-27 14:00"}
+]</div>
+</div>
+<div class="sec">
+  <div class="sec-head"><h2><span class="idx">SEC. 06</span>数据管理</h2></div>
+  <div class="toolbar" style="margin-top:0">
+    <button class="btn solid" onclick="exportJSON()">导出数据 (JSON)</button>
+    <label class="btn" style="display:inline-block">导入数据 (JSON)<input type="file" accept=".json" style="display:none" onchange="importJSON(event)"></label>
+    <button class="btn warnb" onclick="resetAll()">恢复初始数据</button>
+  </div>
+  <div class="hint" style="margin-top:10px">所有修改自动保存在当前浏览器本地。修改数据后需同步到另一台设备时，用「导出 → 导入」交接，或直接告诉我帮您统一更新。</div>
+</div>
+<div class="foot">HAINAN · WENCHANG · POULTRY FIELD STATION</div>
+</div>
+<div class="modal-mask" id="evMask">
+  <div class="modal"><h3>新增时间线事件</h3>
+    <div class="frm">
+      <label>日期<input type="date" id="evDate" class="fld"></label>
+      <label>关联棚号<select id="evShed" class="fld"><option value="全部">全部棚</option><option value="7">7号棚</option><option value="8">8号棚</option><option value="18">18号棚</option><option value="19">19号棚</option></select></label>
+      <label>事件类型<select id="evType" class="fld"><option value="alert">突发事件</option><option value="warn">需关注</option><option value="node">养殖节点</option><option value="med">用药</option></select></label>
+      <label>事件描述<textarea id="evText" class="fld" placeholder="例：发现白色鸡粪，已拍照送检"></textarea></label>
+      <div style="text-align:right;margin-top:6px"><button class="btn" onclick="closeModal('evMask')">取消</button><button class="btn solid" onclick="saveEvent()">保存</button></div>
+    </div>
+  </div>
+</div>
+<div class="modal-mask" id="medMask">
+  <div class="modal"><h3>新增用药记录</h3>
+    <div class="frm">
+      <label>日期<input type="date" id="mdDate" class="fld"></label>
+      <label>棚号<input id="mdShed" class="fld" placeholder="如：7、8 或 全部"></label>
+      <label>日龄/阶段<input id="mdStage" class="fld" placeholder="如：2-4日龄"></label>
+      <label>药品与剂量<textarea id="mdDrug" class="fld" placeholder="如：恩诺沙星1包，饮水，连用3日"></textarea></label>
+      <label>执行人<input id="mdWho" class="fld"></label>
+      <div style="text-align:right;margin-top:6px"><button class="btn" onclick="closeModal('medMask')">取消</button><button class="btn solid" onclick="saveMed()">保存</button></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const SENSOR_CONFIG = { apiBase: "", refreshSec: 300 };
+const D0 = {
+  sheds: {
+    "7": { rows: [
+      {day:1,date:"12-04",death:5,cull:0,feed:""},{day:2,date:"12-05",death:6,cull:3,feed:"1"},{day:3,date:"12-06",death:3,cull:4,feed:"1"},{day:4,date:"12-07",death:6,cull:8,feed:""},{day:5,date:"12-08",death:4,cull:5,feed:"1"},{day:6,date:"12-09",death:5,cull:6,feed:"1"},{day:7,date:"12-10",death:3,cull:2,feed:"1"},{day:8,date:"12-11",death:4,cull:3,feed:"1"},{day:9,date:"12-12",death:3,cull:2,feed:"2"},{day:10,date:"12-13",death:3,cull:1,feed:"2"},{day:11,date:"12-14",death:1,cull:2,feed:"1"},{day:12,date:"12-15",death:0,cull:3,feed:"2"},{day:13,date:"12-16",death:1,cull:2,feed:"2"},{day:14,date:"12-17",death:2,cull:1,feed:"1"},{day:15,date:"12-18",death:2,cull:4,feed:"2"},{day:16,date:"12-19",death:2,cull:3,feed:"1"},{day:17,date:"12-20",death:0,cull:4,feed:"2"},{day:18,date:"12-21",death:2,cull:3,feed:"2"},{day:19,date:"12-22",death:2,cull:4,feed:"1"},{day:20,date:"12-23",death:1,cull:3,feed:"2"},{day:21,date:"12-24",death:2,cull:5,feed:"3"},{day:22,date:"12-25",death:4,cull:3,feed:"2"},{day:23,date:"12-26",death:5,cull:6,feed:"3"} ]},
+    "8": { rows: [
+      {day:2,date:"12-05",death:7,cull:0,feed:"1"},{day:3,date:"12-06",death:5,cull:3,feed:"1"},{day:4,date:"12-07",death:4,cull:5,feed:"1"},{day:5,date:"12-08",death:4,cull:5,feed:"1"},{day:6,date:"12-09",death:3,cull:14,feed:"1"},{day:7,date:"12-10",death:3,cull:0,feed:"1"},{day:8,date:"12-11",death:2,cull:1,feed:"1"},{day:9,date:"12-12",death:3,cull:4,feed:"2"},{day:10,date:"12-13",death:4,cull:3,feed:"1"},{day:11,date:"12-14",death:2,cull:3,feed:"2"},{day:12,date:"12-15",death:1,cull:2,feed:"1"},{day:13,date:"12-16",death:0,cull:1,feed:"1"},{day:14,date:"12-17",death:2,cull:18,feed:"2",abnormal:"狗咬死/叼走18只"},{day:15,date:"12-18",death:3,cull:2,feed:"2"},{day:16,date:"12-19",death:3,cull:1,feed:"1"},{day:17,date:"12-20",death:2,cull:3,feed:"2"},{day:18,date:"12-21",death:3,cull:4,feed:"2"},{day:19,date:"12-22",death:3,cull:5,feed:"1"},{day:20,date:"12-23",death:2,cull:4,feed:"2"},{day:21,date:"12-24",death:3,cull:0,feed:"2"},{day:22,date:"12-25",death:5,cull:6,feed:"2"},{day:23,date:"12-26",death:0,cull:43,feed:"3",abnormal:"疑似惊群应激，一次性淘汰43只"} ]},
+    "18": { rows: [
+      {day:16,date:"12-19",death:8,cull:0,feed:"1"},{day:17,date:"12-20",death:9,cull:0,feed:""},{day:18,date:"12-21",death:13,cull:0,feed:"1"},{day:19,date:"12-22",death:9,cull:0,feed:"1"},{day:20,date:"12-23",death:8,cull:0,feed:""},{day:21,date:"12-24",death:13,cull:0,feed:"1"},{day:22,date:"12-25",death:9,cull:0,feed:"1"},{day:23,date:"12-26",death:12,cull:0,feed:"2"} ]},
+    "19": { rows: [] }
+  },
+  meds: [
+    {date:"2026-12-05",shed:"7、8、18、19",stage:"2-4日龄",drug:"马速极舒康1包、恩诺沙星1包，饮水，一天一个舍、连用3日",who:""},
+    {date:"2026-12-08",shed:"7、8、18、19",stage:"5-7日龄",drug:"阿莫西林1包、四黄止痢3/1包，一天一个舍、连用3天",who:""},
+    {date:"2027-03-19",shed:"全部",stage:"106-120日龄",drug:"停药期：不使用任何药物",who:""}
+  ],
+  events: [
+    {date:"2026-12-04",shed:"全部",type:"node",text:"进鸡，每棚 3,900 只，饲养员陈春联，预计 2027-04-02（120 日龄）出栏"},
+    {date:"2026-12-17",shed:"8",type:"alert",text:"狗咬死/叼走肉鸡 18 只（当日淘汰栏记 18 只）"},
+    {date:"2026-12-19",shed:"18",type:"warn",text:"18号棚自 16 日龄起才有记录，此前日龄无记录；16–23 日龄日均死亡约 10 只，明显高于同期其他棚，需重点关注"},
+    {date:"2026-12-26",shed:"8",type:"alert",text:"疑似惊群应激，一次性淘汰 43 只，为试验期单日最大死淘"}
+  ]
+};
+const KEY = "wc_chicken_board_v1";
+let D;
+try { D = JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ D = null; }
+if (!D) D = JSON.parse(JSON.stringify(D0));
+D.events = (D.events||[]).filter(e=>!e.auto);
+const save = () => localStorage.setItem(KEY, JSON.stringify(D));
+const SHEDS = ["7","8","18","19"];
+const SHED_COLOR = {"7":"#1f4a38","8":"#345c7c","18":"#b07d3c","19":"#6d5284"};
+const INIT = 3900, START = new Date("2026-12-04T00:00:00");
+let activeShed = "7";
+let cumChart, dailyChart, wxChart;
+function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dayAge(){ return Math.floor((new Date(todayStr()+"T00:00:00") - START)/86400000)+1; }
+function dateOf(d){ const dt=new Date(START.getTime()+(d-1)*86400000); return String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"); }
+function fullDate(mmdd){ return "2026-"+mmdd; }
+function dowStr(ds){ const w=["日","一","二","三","四","五","六"][new Date(ds+"T00:00:00").getDay()]; return "星期"+w; }
+function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1800); }
+function stat(shed){
+  let death=0,cull=0,maxDay=0,lastDate="",notes=[];
+  for(const r of D.sheds[shed].rows){
+    death+=(+r.death||0); cull+=(+r.cull||0);
+    if(r.day>maxDay){maxDay=r.day; lastDate=r.date;}
+    if(r.abnormal) notes.push(r);
+  }
+  return {death,cull,total:death+cull,rate:(death+cull)/INIT*100,maxDay,lastDate,notes};
+}
+function cumSeries(shed){
+  let c=0; return D.sheds[shed].rows.slice().sort((a,b)=>a.day-b.day).map(r=>{c+=(+r.death||0)+(+r.cull||0); return {day:r.day,cum:c};});
+}
+function renderSheds(){
+  const ds=todayStr(), da=dayAge();
+  document.getElementById("todayLine").textContent=ds.replace(/-/g," . ");
+  document.getElementById("ageLine").innerHTML=`试验第 <b>${da}</b> 天 · ${da} 日龄`;
+  const maxRate=Math.max(...SHEDS.map(s=>stat(s).rate),5);
+  document.getElementById("shedGrid").innerHTML=SHEDS.map(s=>{
+    const st=stat(s), c=SHED_COLOR[s], pad=s.padStart(2,"0");
+    const note = s==="18" ? "16 日龄起才有记录，日均死亡约 10 只，高于同期其他棚" : (st.notes.length? st.notes.map(n=>`${n.day}日龄：${n.abnormal}`).join("；") : "");
+    return `<div class="shed-card" style="--sc:${c}"><div class="no-row"><div class="no">${pad}<small>号棚</small></div><div class="tag-date">初始 3,900</div></div><div class="sub">记录至 ${st.maxDay||"—"} 日龄 · ${st.lastDate||"暂无数据"}</div><div class="rate-row"><div class="rate-big">${st.rate.toFixed(2)}%<small>累计死淘率</small></div></div><div class="bar-track"><div class="bar-fill" style="width:${(st.rate/maxRate*100).toFixed(1)}%"></div></div><div class="shed-nums"><span><b>${st.death}</b>死亡</span><span><b>${st.cull}</b>淘汰</span><span>现存约 <b>${INIT-st.total}</b></span></div>${note?`<div class="shed-note">${note}</div>`:""}</div>`;
+  }).join("");
+}
+function renderCharts(){
+  const labels=Array.from({length:dayAge()},(_,i)=>i+1);
+  Chart.defaults.font.family='"Noto Sans SC","PingFang SC",sans-serif';
+  Chart.defaults.color='#6f756c';
+  const gridColor='rgba(28,37,32,.06)';
+  const ds=SHEDS.map(s=>({label:s+"号棚",borderColor:SHED_COLOR[s],backgroundColor:SHED_COLOR[s],data:labels.map(d=>{const p=cumSeries(s).find(x=>x.day===d);return p?+(p.cum/INIT*100).toFixed(2):null;}),tension:.35,spanGaps:true,pointRadius:2.5,pointHoverRadius:5,borderWidth:2}));
+  if(cumChart) cumChart.destroy();
+  cumChart=new Chart(document.getElementById("cumChart"),{type:"line",data:{labels:labels.map(l=>l+"d"),datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{position:"bottom",labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:"rect",padding:18}}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:12}},y:{grid:{color:gridColor},title:{display:true,text:"%"}}}}});
+  const ds2=SHEDS.map(s=>({label:s+"号棚",backgroundColor:SHED_COLOR[s],borderRadius:2,data:labels.map(d=>{const r=D.sheds[s].rows.find(x=>x.day===d);return r?(+r.death||0)+(+r.cull||0):null;})}));
+  if(dailyChart) dailyChart.destroy();
+  dailyChart=new Chart(document.getElementById("dailyChart"),{type:"bar",data:{labels:labels.map(l=>l+"d"),datasets:ds2},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:"rect",padding:18}}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:12}},y:{grid:{color:gridColor},beginAtZero:true}}}});
+}
+function renderTabs(){
+  document.getElementById("dataTabs").innerHTML=SHEDS.map(s=>`<div class="tab ${s===activeShed?"on":""}" onclick="activeShed='${s}';renderTabs();renderTable()">第 ${s} 号棚</div>`).join("");
+}
+function renderTable(){
+  const rows=D.sheds[activeShed].rows.slice().sort((a,b)=>a.day-b.day);
+  let cum=0;
+  const body=rows.map(r=>{cum+=(+r.death||0)+(+r.cull||0);return `<tr><td style="font-family:var(--num);font-weight:700">${r.day}</td><td style="font-family:var(--num)">${r.date||""}</td><td class="edit-hint" ce="death">${r.death}</td><td class="edit-hint" ce="cull">${r.cull}</td><td class="edit-hint" ce="feed">${r.feed||""}</td><td class="edit-hint" ce="abnormal">${r.abnormal||""}</td><td class="cum-rate">${(cum/INIT*100).toFixed(2)}%</td><td class="cum-rate">${cum}</td><td><span style="cursor:pointer;color:#c4c7c1" onclick="delRow(${r.day})" onmouseover="this.style.color='#b6432c'" onmouseout="this.style.color='#c4c7c1'">✕</span></td></tr>`;}).join("")||`<tr><td colspan="9" style="color:var(--sub);padding:26px 0">暂无数据，点击下方「补录一行」开始记录（19号棚当前为空）</td></tr>`;
+  document.getElementById("dataTable").innerHTML=`<table><thead><tr><th>日龄</th><th>日期</th><th>死亡(只)</th><th>淘汰(只)</th><th>投料(包)</th><th>异常/备注</th><th>累计死淘率</th><th>累计死淘(只)</th><th>删</th></tr></thead><tbody>${body}</tbody></table>`;
+  document.querySelectorAll('td[ce]').forEach(td=>{
+    td.setAttribute("contenteditable","false");
+    td.ondblclick=()=>{td.setAttribute("contenteditable","true");td.focus();};
+    td.onblur=()=>{td.setAttribute("contenteditable","false");const day=+td.closest("tr").children[0].textContent;const r=D.sheds[activeShed].rows.find(x=>x.day===day);if(r){r[td.getAttribute("ce")]=td.textContent.trim();save();renderAll(false);toast("已保存");}};
+    td.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();td.blur();}};
+  });
+}
+function addRow(){const rows=D.sheds[activeShed].rows;const max=Math.max(0,...rows.map(r=>r.day));rows.push({day:max+1,date:dateOf(max+1),death:0,cull:0,feed:"",abnormal:""});save();renderAll(false);toast("已补录 "+(max+1)+" 日龄行");}
+function delRow(day){if(!confirm("删除 "+activeShed+" 号棚 "+day+" 日龄的记录？"))return;D.sheds[activeShed].rows=D.sheds[activeShed].rows.filter(r=>r.day!==day);save();renderAll(false);}
+function medIdx(tr){const key=tr.lastElementChild.querySelector("span").getAttribute("onclick");const m=key.match(/delMedByDate\('([^']*)','([^']*)'\)/);return D.meds.findIndex(x=>x.date===m[1]&&encodeURIComponent(x.drug||"")===m[2]);}
+function renderMeds(){
+  const list=D.meds.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+  document.getElementById("medBody").innerHTML=list.map(m=>`<tr><td ce="date">${m.date||""}</td><td ce="shed">${m.shed||""}</td><td ce="stage">${m.stage||""}</td><td ce="drug" style="text-align:left">${m.drug||""}</td><td ce="who">${m.who||""}</td><td><span style="cursor:pointer;color:#c4c7c1" onclick="delMedByDate('${m.date}','${encodeURIComponent(m.drug||"")}')">✕</span></td></tr>`).join("");
+  document.querySelectorAll("#medBody td[ce]").forEach(td=>{
+    td.setAttribute("contenteditable","false");
+    td.ondblclick=()=>{td.setAttribute("contenteditable","true");td.focus();};
+    td.onblur=()=>{td.setAttribute("contenteditable","false");const idx=medIdx(td.closest("tr"));if(idx>=0){D.meds[idx][td.getAttribute("ce")]=td.textContent.trim();save();renderMeds();renderTimeline();toast("已保存");}};
+    td.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();td.blur();}};
+  });
+}
+function delMedByDate(date,drugEnc){if(!confirm("删除这条用药记录？"))return;const i=D.meds.findIndex(x=>x.date===date&&encodeURIComponent(x.drug||"")===drugEnc);if(i>=0)D.meds.splice(i,1);save();renderMeds();renderTimeline();}
+function openMed(){document.getElementById("mdDate").value=todayStr();["mdShed","mdStage","mdDrug","mdWho"].forEach(id=>document.getElementById(id).value="");document.getElementById("medMask").classList.add("show");}
+function saveMed(){const g=id=>document.getElementById(id).value.trim();if(!g("mdDrug")){toast("请填写药品与剂量");return;}D.meds.push({date:g("mdDate"),shed:g("mdShed")||"全部",stage:g("mdStage"),drug:g("mdDrug"),who:g("mdWho")});save();renderMeds();renderTimeline();closeModal("medMask");toast("用药已新增");}
+const TAG_LABEL={node:"节点",alert:"突发",warn:"关注",med:"用药"};
+function renderTimeline(){
+  const auto=[];
+  for(const s of SHEDS){for(const r of D.sheds[s].rows){const t=(+r.death||0)+(+r.cull||0),dt=fullDate(r.date||"");if(t>=15&&!D.events.some(e=>e.type==="alert"&&e.shed===s&&e.date===dt)){const cum=cumSeries(s).find(x=>x.day===r.day);auto.push({date:dt,shed:s,type:"alert",isAuto:true,text:`单日死淘 ${t} 只（死 ${r.death||0} / 淘 ${r.cull||0}）${r.abnormal?"，"+r.abnormal:""} · 累计死淘率 ${((cum?cum.cum:0)/INIT*100).toFixed(2)}%`});}}}
+  const all=[...D.events.map(e=>({...e,_t:"event"})),...auto,...D.meds.filter(m=>m.date).map(m=>({...m,_t:"med",text:m.drug,type:"med"}))].sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+  document.getElementById("timeline").innerHTML=all.map(e=>{
+    const c=e.type==="alert"?"var(--rust)":e.type==="warn"?"var(--ochre)":e.type==="med"?"var(--plum)":"var(--pine)";
+    const sLabel=(e.shed==="全部"||!e.shed)?"四棚":e.shed+" 号棚";
+    const evIdx=e._t==="event"&&!e.isAuto?D.events.findIndex(x=>x.date===e.date&&x.text===e.text&&x.shed===e.shed):-1;
+    return `<div class="tl-item" data-type="${e.type}"><div class="tl-date">${(e.date||"").slice(5).replace("-"," / ")}<span class="dow">${e.date?dowStr(e.date):""}${e.date===todayStr()?" · 今天":""}</span></div><div class="tl-body" style="--tc:${c}"><div class="tl-tags"><span class="tag ${e.type}">${TAG_LABEL[e.type]||"事件"}</span><span class="tag shed">${sLabel}</span>${e.stage?`<span class="tag shed">${e.stage}</span>`:""}${e.isAuto?`<span class="tag auto-tag">自动尖峰</span>`:""}${evIdx>=0?`<span class="tl-del" onclick="delEventByIdx(${evIdx})">移除</span>`:""}</div><div class="tl-text">${e.text||""}${e.who?`（执行：${e.who}）`:""}</div></div></div>`;
+  }).join("");
+}
+function delEventByIdx(i){if(i<0||i>=D.events.length)return;if(!confirm("移除这条时间线事件？（关联的用药记录或每日数据不受影响）"))return;D.events.splice(i,1);save();renderTimeline();}
+function openEvent(){document.getElementById("evDate").value=todayStr();document.getElementById("evText").value="";document.getElementById("evMask").classList.add("show");}
+function saveEvent(){const g=id=>document.getElementById(id).value.trim();if(!g("evText")){toast("请填写事件描述");return;}D.events.push({date:g("evDate"),shed:g("evShed"),type:g("evType"),text:g("evText")});save();renderTimeline();closeModal("evMask");toast("事件已新增");}
+function closeModal(id){document.getElementById(id).classList.remove("show");}
+const WX_CODE={0:["晴","☀️"],1:["基本晴","🌤️"],2:["多云","⛅"],3:["阴","☁️"],45:["雾","🌫️"],48:["雾","🌫️"],51:["毛毛雨","🌦️"],53:["小雨","🌦️"],55:["小雨","🌦️"],61:["小到中雨","🌧️"],63:["中雨","🌧️"],65:["大雨","🌧️"],80:["阵雨","🌦️"],81:["阵雨","🌧️"],82:["强阵雨","⛈️"],95:["雷阵雨","⛈️"],96:["雷雨伴冰雹","⛈️"],99:["雷雨伴冰雹","⛈️"]};
+let wxData=null;
+async function refreshWeather(){
+  const el=document.getElementById("wxStatus");el.textContent="正在获取文昌天气…";
+  try{
+    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=19.615&longitude=110.79&daily=temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,precipitation_sum,weather_code&past_days=24&forecast_days=7&timezone=Asia%2FShanghai");
+    wxData=await r.json();renderWeather();
+  }catch(e){el.textContent="天气获取失败，请检查网络后点右上角「刷新文昌天气」";}
+}
+function renderWeather(){
+  if(!wxData||!wxData.daily)return;
+  const d=wxData.daily,dates=d.time;const idx=dates.indexOf(todayStr()),i=idx>=0?idx:0;const c=WX_CODE[d.weather_code[i]]||["—","🌡️"];
+  document.getElementById("wxStatus").textContent="Open-Meteo 公开气象数据（19.62°N, 110.79°E）· 更新于 "+new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"});
+  document.getElementById("wxNow").innerHTML=`<div class="wx-temp">${Math.round(d.temperature_2m_max[i])}°<small>今日文昌 · ${c[0]} ${c[1]}</small></div><div class="wx-desc"><b>${d.temperature_2m_min[i]}° — ${d.temperature_2m_max[i]}°</b><br>平均湿度 ${Math.round(d.relative_humidity_2m_mean[i]||0)}% · 降水 ${d.precipitation_sum[i]||0} mm</div>`;
+  const hi=Math.min(i+6,dates.length-1);
+  document.getElementById("wxDays").innerHTML=dates.slice(i,hi+1).map((dt,k)=>{const j=i+k,cc=WX_CODE[d.weather_code[j]]||["—","🌡️"];return `<div class="wx-day ${k===0?"today":""}"><b>${k===0?"今日":dt.slice(5)}</b><div class="ic">${cc[1]}</div><div class="rng">${Math.round(d.temperature_2m_min[j])}~${Math.round(d.temperature_2m_max[j])}°</div><div class="hm">湿 ${Math.round(d.relative_humidity_2m_mean[j]||0)}%${d.precipitation_sum[j]?` · 雨 ${d.precipitation_sum[j]}mm`:""}</div></div>`;}).join("");
+  const histDates=[],tmax=[],tmin=[];dates.forEach((dt,j)=>{if(dt<todayStr()&&dt>="2026-12-04"){histDates.push(dt);tmax.push(d.temperature_2m_max[j]);tmin.push(d.temperature_2m_min[j]);}});
+  const dailyDeath=histDates.map(dt=>SHEDS.reduce((sum,s)=>{const r=D.sheds[s].rows.find(x=>x.date===dt);return sum+(r?(+r.death||0)+(+r.cull||0):0);},0));
+  if(wxChart)wxChart.destroy();
+  wxChart=new Chart(document.getElementById("wxChart"),{data:{labels:histDates.map(x=>x.slice(5)),datasets:[{type:"line",label:"最高气温 ℃",data:tmax,borderColor:"#b07d3c",backgroundColor:"rgba(176,125,60,.12)",fill:"+1",tension:.35,pointRadius:0,borderWidth:1.5},{type:"line",label:"最低气温 ℃",data:tmin,borderColor:"#345c7c",tension:.35,pointRadius:0,borderWidth:1.5},{type:"bar",label:"四棚合计死淘(只)",data:dailyDeath,backgroundColor:"rgba(182,67,44,.72)",yAxisID:"y1",barPercentage:.6}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{position:"bottom",labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:"rect",padding:16}}},scales:{x:{grid:{display:false}},y:{grid:{color:"rgba(28,37,32,.06)"}},y1:{position:"right",beginAtZero:true,grid:{display:false},title:{display:true,text:"只"}}}}});
+}
+function renderSensor(data){
+  document.getElementById("sensorGrid").innerHTML=SHEDS.map(s=>{const it=data&&data.find(x=>String(x.shed)===s);return `<div class="sensor-box"><div class="s-no">SHED ${s.padStart(2,"0")}</div><div class="${it?"v":"v na"}">${it?it.temp+"° / "+it.hum+"%":"待 接 入"}</div><div class="l">${it&&it.time?it.time:"温度 / 湿度"}</div></div>`;}).join("");
+}
+async function testSensor(){if(!SENSOR_CONFIG.apiBase){toast("尚未配置接口：请把 apiBase 填到文件顶部 SENSOR_CONFIG");return;}try{const r=await fetch(SENSOR_CONFIG.apiBase);const j=await r.json();renderSensor(j);toast("接口连通");}catch(e){toast("接口访问失败，请检查地址与 CORS 设置");}}
+function exportJSON(){const blob=new Blob([JSON.stringify(D,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="文昌鸡看板数据_"+todayStr()+".json";a.click();toast("已导出");}
+function importJSON(ev){const f=ev.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{D=JSON.parse(rd.result);D.events=(D.events||[]).filter(e=>!e.auto);save();renderAll();toast("导入成功");}catch(e){toast("文件格式不正确");}};rd.readAsText(f);ev.target.value="";}
+function resetAll(){if(!confirm("将清空本浏览器中的全部修改，恢复为 12-26 记录表初始数据。继续？"))return;D=JSON.parse(JSON.stringify(D0));save();renderAll();toast("已恢复初始数据");}
+function renderAll(full=true){renderSheds();renderTabs();renderTable();renderMeds();renderTimeline();renderSensor(null);renderCharts();if(full)refreshWeather();}
+renderAll();
+setInterval(()=>{if(SENSOR_CONFIG.apiBase)testSensor();},SENSOR_CONFIG.refreshSec*1000);
+</script>
+</body>
+</html>
